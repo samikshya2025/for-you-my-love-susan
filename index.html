@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Susan 🤍</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to top, #ffe6f0, #d0f0c0);
+    overflow-x: hidden;
+    position: relative;
+    height: 100vh;
+  }
+
+  .container {
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 18px;
+    color: #333;
+    max-width: 90%;
+    margin: 10px auto;
+    line-height: 1.5;
+  }
+
+  button {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 20px 10px 0 10px;
+    font-size: 16px;
+    transition: transform 0.3s, box-shadow 0.5s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Sparkle effect on hover */
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff85a2, 0 0 60px #ffd1e0;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff4d6d;
+    animation: floatUp 4s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    50% { transform: translateY(-100px) rotate(15deg); opacity: 1; }
+    100% { transform: translateY(-200px) rotate(-15deg); opacity: 0; }
+  }
+
+  .butterfly {
+    position: absolute;
+    font-size: 30px;
+  }
+
+  /* Tiny sparkle particles */
+  .sparkle {
+    position: absolute;
+    font-size: 8px;
+    color: #fff0ff;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: sparkleFloat 2s linear infinite;
+  }
+
+  @keyframes sparkleFloat {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    50% { transform: translate(0,-20px) scale(1.5); opacity: 0.7; }
+    100% { transform: translate(0,-40px) scale(1); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="backgroundSound" autoplay loop>
+  <source src="https://www.orangefreesounds.com/wp-content/uploads/2020/05/Calm-piano-music.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="container">
+  <h1>I Am Sorry… 🤍</h1>
+  <p>There is something I need to ask you...</p>
+
+  <button onclick="showApology()">Click Here</button>
+
+  <div id="apology" class="hidden">
+    <h2>Did You Forgive Me? 🥺</h2>
+    <p>
+      Susan,<br>
+      I know I hurt you.<br>
+      I really love you so much.<br>
+      You really mean a lot to me.<br>
+      I never want to stay away from you.<br>
+      Thank you so much for always being there for me.<br>
+      It’s just 8 months… many more to come. 🥰
+    </p>
+
+    <button id="yesButton" onclick="showHearts()">Yes, I Forgive ❤️</button>
+    <button id="noButton">No ❌</button>
+  </div>
+</div>
+
+<script>
+function showApology() {
+  document.getElementById("apology").classList.remove("hidden");
+}
+
+// Make No button move randomly
+const noBtn = document.getElementById("noButton");
+noBtn.addEventListener("mouseenter", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function showHearts() {
+  // Hearts animation
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+    heart.style.opacity = Math.random() * 0.5 + 0.5;
+    heart.innerHTML = '❤️';
+    document.body.appendChild(heart);
+
+    // Add tiny sparkle on some hearts
+    if (Math.random() > 0.5) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = heart.style.left;
+      sparkle.style.top = 'calc(100% - 50px)';
+      sparkle.style.fontSize = (5 + Math.random() * 5) + 'px';
+      sparkle.innerHTML = '✨';
+      document.body.appendChild(sparkle);
+      setTimeout(() => { sparkle.remove(); }, 2000);
+    }
+
+    setTimeout(() => { heart.remove(); }, 4000);
+  }
+
+  // Butterflies animation with zig-zag flight
+  for (let i = 0; i < 5; i++) {
+    const butterfly = document.createElement('div');
+    butterfly.className = 'butterfly';
+    butterfly.style.left = Math.random() * 100 + '%';
+    butterfly.style.fontSize = (20 + Math.random() * 20) + 'px';
+    document.body.appendChild(butterfly);
+    butterfly.innerHTML = '🦋';
+
+    let posX = parseFloat(butterfly.style.left);
+    let posY = window.innerHeight;
+    const speed = 1 + Math.random() * 2;
+    const amplitude = 30 + Math.random() * 50;
+    const frequency = 0.02 + Math.random() * 0.02;
+
+    const flyInterval = setInterval(() => {
+      posY -= speed;
+      posX += Math.sin(posY * frequency) * amplitude * 0.02;
+      butterfly.style.top = posY + 'px';
+      butterfly.style.left = posX + 'px';
+      if (posY < -50) {
+        butterfly.remove();
+        clearInterval(flyInterval);
+      }
+    }, 20);
+  }
+}
+</script>
+
+</body>
+</html>
